@@ -29,27 +29,42 @@ class JournalTracker(QMainWindow):
         self.setCentralWidget(central_widget)
         layout = QVBoxLayout(central_widget)
 
+        self.label_empty1 = QLabel()
+        self.label_empty2 = QLabel()
+
         # Create label
-        self.label = QLabel()
-        self.label.setAlignment(Qt.AlignCenter)
+        self.label_static = QLabel()
+        self.label_static.setText("Дней без нового журнла:")
+        self.label_static.setAlignment(Qt.AlignCenter)
+
+        self.label_days = QLabel()
+        self.label_days.setAlignment(Qt.AlignCenter)
 
         # Set large font
-        font = QFont()
-        font.setPointSize(48)
-        font.setBold(True)
-        self.label.setFont(font)
+        font_static = QFont()
+        font_static.setPointSize(80)
+        font_static.setBold(True)
+        self.label_static.setFont(font_static)
+
+        font_days = QFont()
+        font_days.setPointSize(200)
+        font_days.setBold(True)
+        self.label_days.setFont(font_days)
 
         # Add label to layout
-        layout.addWidget(self.label)
+        layout.addWidget(self.label_empty1)
+        layout.addWidget(self.label_static)
+        layout.addWidget(self.label_days)
+        layout.addWidget(self.label_empty2)
 
         # Set dark background with light text for better visibility
         self.setStyleSheet(
             """
             QMainWindow {
-                background-color: #2b2b2b;
+                background-color: #ffffff;
             }
             QLabel {
-                color: #ffffff;
+                color: #2b2b2b;
             }
         """
         )
@@ -119,9 +134,9 @@ class JournalTracker(QMainWindow):
         if self.entries:
             last_entry = max(self.entries)
             days_since = (date.today() - last_entry).days
-            self.label.setText(f"Дней без нового журнала: {days_since}")
+            self.label_days.setText(f"{days_since}")
         else:
-            self.label.setText("Дней без нового журнала: 0")
+            self.label_days.setText("0")
 
     def add_new_entry(self):
         """Add today's date as a new entry"""
