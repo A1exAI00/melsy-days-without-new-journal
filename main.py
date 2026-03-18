@@ -34,7 +34,7 @@ class JournalTracker(QMainWindow):
 
         # Create label
         self.label_static = QLabel()
-        self.label_static.setText("Дней без нового журнла:")
+        self.label_static.setText("Дней без нового журнaла:")
         self.label_static.setAlignment(Qt.AlignCenter)
 
         self.label_days = QLabel()
